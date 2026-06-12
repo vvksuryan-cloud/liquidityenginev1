@@ -1,0 +1,25 @@
+# Liquidity Engine — Netlify configuration
+# Static single-page app: no build step required.
+
+[build]
+  publish = "."
+
+# SPA-style fallback (harmless for this single-page app; keeps deep links working)
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+# Sensible security headers
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+
+# Cache static assets aggressively (HTML stays revalidated)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"

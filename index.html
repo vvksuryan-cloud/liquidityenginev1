@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="description" content="Liquidity Engine — configure, validate and price corporate liquidity structures across five design axes. Based on the Corporate Liquidity Management Master Blueprint." />
+<title>Liquidity Engine · Corporate Liquidity Management</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ===================== APP SHELL ===================== -->
+<div class="shell">
+
+  <!-- Desktop sidebar -->
+  <aside class="sidebar" aria-label="Primary">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 32 32" width="28" height="28"><path d="M16 3c5 6.2 9 10.6 9 15a9 9 0 1 1-18 0c0-4.4 4-8.8 9-15Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 18.5c1.5 1.4 3 2.1 4.5 2.1s3-.7 4.5-2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-name">Liquidity&nbsp;Engine</span>
+    </div>
+    <nav class="nav" id="sideNav">
+      <button class="nav-item" data-route="overview" aria-current="page">
+        <svg class="nav-ic" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5M5.5 9.8V20h13V9.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Overview</button>
+      <button class="nav-item" data-route="dashboard">
+        <svg class="nav-ic" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="16.5" width="7.5" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Dashboard</button>
+      <button class="nav-item" data-route="build">
+        <svg class="nav-ic" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12M20 17h0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Build</button>
+      <button class="nav-item" data-route="results">
+        <svg class="nav-ic" viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Results</button>
+      <button class="nav-item" data-route="scenarios">
+        <svg class="nav-ic" viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 6.5V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>
+        Scenarios</button>
+      <button class="nav-item" data-route="reports">
+        <svg class="nav-ic" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4V20a1.5 1.5 0 0 1-1.5 1.5h-9A1.5 1.5 0 0 1 6 20V5A1.5 1.5 0 0 1 7.5 3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.5 12h5M9.5 15.5h5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        Reports</button>
+      <button class="nav-item" data-route="methodology">
+        <svg class="nav-ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 16.5v-5M12 8.2h.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        Methodology</button>
+    </nav>
+    <div class="sidebar-foot">
+      <button class="ghost-btn" id="themeToggle" aria-pressed="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+      <p class="foot-note">Illustrative figures for modelling only. Not bank quotes.</p>
+    </div>
+  </aside>
+
+  <!-- Mobile top bar -->
+  <header class="topbar">
+    <span class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="24" height="24"><path d="M16 3c5 6.2 9 10.6 9 15a9 9 0 1 1-18 0c0-4.4 4-8.8 9-15Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M11.5 18.5c1.5 1.4 3 2.1 4.5 2.1s3-.7 4.5-2.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="topbar-title" id="topbarTitle">Liquidity Engine</span>
+    <button class="icon-btn" id="themeToggleM" aria-label="Toggle dark mode">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    </button>
+  </header>
+
+  <!-- ===================== MAIN ===================== -->
+  <main id="main" class="main" tabindex="-1">
+
+    <!-- ============ OVERVIEW ============ -->
+    <section class="view" id="view-overview" aria-labelledby="ov-h">
+      <div class="hero card-gradient">
+        <p class="eyebrow">Transaction banking · Product blueprint, live</p>
+        <h1 id="ov-h">One engine for every flavour of corporate liquidity.</h1>
+        <p class="hero-sub">Configure a structure across the five design axes — entity, geography, currency, bank topology, timing. The engine checks country rulepacks, auto-attaches the compatible suite, and prices both sides: client benefit and bank revenue, line by line, with every formula traceable to the Master Blueprint.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-lg" data-goto="build">Launch simulator</button>
+          <button class="btn btn-ghost btn-lg" data-goto="methodology">Read the methodology</button>
+        </div>
+        <dl class="hero-stats" aria-label="Blueprint coverage">
+          <div><dt>Business cases modelled</dt><dd>14</dd></div>
+          <div><dt>Design axes</dt><dd>5</dd></div>
+          <div><dt>Catalogue building blocks</dt><dd>20</dd></div>
+          <div><dt>Country rulepacks</dt><dd>9</dd></div>
+        </dl>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <h3>Eligibility is product logic</h3>
+          <p>Legal, tax and regulatory rules aren’t decoration. The engine applies per-jurisdiction rulepacks — Allowed, With-structure, With-approval, Prohibited — before anything is priced. Notional pooling in the United States is blocked, with the ECR substitute offered automatically.</p>
+        </article>
+        <article class="card">
+          <h3>Both sides of the P&amp;L</h3>
+          <p>Every run computes client benefit (netting, yield uplift, intraday savings) and bank revenue (deposit spread, fees, FX margin, covered-balance margin) using the exact formulas in the workbook’s Revenue Calculator.</p>
+        </article>
+        <article class="card">
+          <h3>Traceable, not magical</h3>
+          <p>Each result line shows its inputs, formula, plain-English explanation and blueprint source. Where the source material leaves a gap, the engine flags an assumption instead of guessing.</p>
+        </article>
+      </div>
+
+      <div class="card">
+        <h3 class="card-title">How it works</h3>
+        <ol class="steps">
+          <li><strong>Configure.</strong> Pick jurisdictions, set the five axes, toggle catalogue modules. Compatible add-ons attach automatically.</li>
+          <li><strong>Validate.</strong> Rulepacks stamp each module per jurisdiction; pre-conditions (cross-guarantees, multibank consent) are enforced.</li>
+          <li><strong>Run.</strong> The engine prices the structure — revenue lines, benefit lines, special modules (ECR, intraday, FX break-even) and the composite score.</li>
+          <li><strong>Compare &amp; export.</strong> Save scenarios locally, compare up to three, export CSV / JSON, print the executive report.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view" id="view-dashboard" hidden aria-labelledby="db-h">
+      <header class="view-head">
+        <div><h2 id="db-h">Dashboard</h2><p class="view-sub">Live summary of the active configuration.</p></div>
+        <button class="btn btn-primary" data-goto="build">Open builder</button>
+      </header>
+      <div id="dashboardBody"><!-- rendered by JS --></div>
+    </section>
+
+    <!-- ============ BUILD ============ -->
+    <section class="view" id="view-build" hidden aria-labelledby="bd-h">
+      <header class="view-head">
+        <div><h2 id="bd-h">Build a structure</h2><p class="view-sub">The gameboard: five axes, country rulepacks, the module catalogue, then economics. Fill the steps below, then run the engine.</p></div>
+        <div class="head-actions">
+          <button class="btn btn-ghost" data-action="reset">Reset</button>
+          <button class="btn btn-secondary" data-action="save">Save scenario</button>
+          <button class="btn btn-primary" data-action="run">Run engine</button>
+        </div>
+      </header>
+
+      <!-- Step 1: profile & axes -->
+      <div class="card" id="axesCard">
+        <h3 class="card-title">1 · Client profile &amp; design axes</h3>
+        <p class="hint">Choose the jurisdictions in scope, then set each axis. The quadrant badge classifies the structure (Blueprint §2.5).</p>
+        <div class="field-block">
+          <span class="field-label" id="jurisLabel">Jurisdictions in scope <span class="req" aria-hidden="true">*</span></span>
+          <div class="chips" id="jurisChips" role="group" aria-labelledby="jurisLabel"></div>
+          <p class="field-error" id="err-jurisdictions" role="alert" hidden></p>
+        </div>
+        <div class="axes-rail" id="axesRail"><!-- rendered by JS --></div>
+        <div class="quadrant-line">
+          <span class="muted">Quadrant:</span> <span class="badge badge-info" id="quadrantBadge">—</span>
+          <span class="muted">Monetisation model:</span> <span class="badge badge-violet" id="modelBadge">—</span>
+        </div>
+      </div>
+
+      <!-- Step 2: modules -->
+      <div class="card">
+        <h3 class="card-title">2 · Module catalogue</h3>
+        <p class="hint">Toggle building blocks. Selecting a pool auto-attaches the compatible suite — interest method, investment sweep and virtual accounts (Blueprint §9.3). Rule stamps update per selected jurisdiction.</p>
+        <div id="moduleGroups"><!-- rendered by JS --></div>
+        <div class="rulefeed" id="ruleFeed" aria-live="polite"></div>
+      </div>
+
+      <!-- Step 3: economics -->
+      <div class="card">
+        <h3 class="card-title">3 · Economics inputs</h3>
+        <p class="hint">Defaults are the illustrative values from the workbook’s Revenue Calculator — change anything. Money in USD unless stated.</p>
+        <div id="econGroups"><!-- rendered by JS --></div>
+      </div>
+
+      <!-- Step 4: scores -->
+      <div class="card">
+        <h3 class="card-title">4 · Engine scores</h3>
+        <p class="hint">Four user-assessed scores (0–100) weighted per the workbook: liquidity 35%, regulatory 20%, operational 20%, revenue 25%. The heuristic suggestion is an <em>assumption</em>, clearly labelled — use it or keep your own view.</p>
+        <div id="scoreSliders"></div>
+        <button class="btn btn-ghost btn-sm" id="suggestScores">Use heuristic suggestion (assumption)</button>
+      </div>
+
+      <!-- Sticky run bar -->
+      <div class="runbar" id="runbar">
+        <div class="runbar-meters" id="runbarMeters" aria-live="polite">
+          <span class="meter-pill muted">Step 5 · Run the engine to price this structure</span>
+        </div>
+        <div class="runbar-actions">
+          <button class="btn btn-ghost" data-action="reset">Reset</button>
+          <button class="btn btn-secondary" data-action="save">Save scenario</button>
+          <button class="btn btn-primary" data-action="run">Run engine</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ RESULTS ============ -->
+    <section class="view" id="view-results" hidden aria-labelledby="rs-h">
+      <header class="view-head">
+        <div><h2 id="rs-h">Results</h2><p class="view-sub">Line-by-line economics with full rule traceability.</p></div>
+        <div class="head-actions">
+          <button class="btn btn-ghost" data-goto="build">Adjust inputs</button>
+          <button class="btn btn-secondary" data-goto="reports">Report &amp; export</button>
+        </div>
+      </header>
+      <div id="resultsBody"><!-- rendered by JS --></div>
+    </section>
+
+    <!-- ============ SCENARIOS ============ -->
+    <section class="view" id="view-scenarios" hidden aria-labelledby="sc-h">
+      <header class="view-head">
+        <div><h2 id="sc-h">Scenarios</h2><p class="view-sub">Saved locally in your browser. Select up to three to compare.</p></div>
+        <button class="btn btn-danger-ghost" id="clearDataBtn">Clear all local data</button>
+      </header>
+      <div id="scenarioList"></div>
+      <div id="scenarioCompare"></div>
+    </section>
+
+    <!-- ============ REPORTS ============ -->
+    <section class="view" id="view-reports" hidden aria-labelledby="rp-h">
+      <header class="view-head no-print">
+        <div><h2 id="rp-h">Report &amp; export</h2><p class="view-sub">Executive summary built only from your inputs and the computed results.</p></div>
+        <div class="head-actions">
+          <button class="btn btn-ghost" id="copySummaryBtn">Copy summary</button>
+          <button class="btn btn-secondary" id="exportCsvBtn">Export CSV</button>
+          <button class="btn btn-secondary" id="exportJsonBtn">Export JSON</button>
+          <button class="btn btn-primary" id="printBtn">Print report</button>
+        </div>
+      </header>
+      <div id="reportBody" class="report"></div>
+    </section>
+
+    <!-- ============ METHODOLOGY ============ -->
+    <section class="view" id="view-methodology" hidden aria-labelledby="mt-h">
+      <header class="view-head">
+        <div><h2 id="mt-h">Methodology &amp; help</h2><p class="view-sub">Every rule, formula, assumption and limitation — and how to use the app.</p></div>
+      </header>
+      <div id="methodologyBody"></div>
+    </section>
+
+  </main>
+
+  <!-- Mobile bottom nav -->
+  <nav class="bottombar" aria-label="Primary mobile">
+    <button class="bb-item" data-route="dashboard"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="3.5" width="7.5" height="11" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="3.5" y="13" width="7.5" height="7.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="13" y="16.5" width="7.5" height="4" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Home</span></button>
+    <button class="bb-item" data-route="build"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 12h4M12 12h8M4 17h12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16" cy="7" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="10" cy="12" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="18" cy="17" r="2.2" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Build</span></button>
+    <button class="bb-item" data-route="results"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-8M21 20H3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Results</span></button>
+    <button class="bb-item" data-route="scenarios"><svg viewBox="0 0 24 24"><rect x="3.5" y="6.5" width="13" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 6.5V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-1.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span>Scenarios</span></button>
+    <button class="bb-item" data-route="more" id="moreBtn"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.8" fill="currentColor"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/><circle cx="19" cy="12" r="1.8" fill="currentColor"/></svg><span>More</span></button>
+  </nav>
+
+  <!-- Mobile "more" sheet -->
+  <div class="sheet-backdrop" id="moreSheetBackdrop" hidden></div>
+  <div class="sheet" id="moreSheet" role="dialog" aria-modal="true" aria-label="More sections" hidden>
+    <button class="sheet-item" data-route="overview">Overview</button>
+    <button class="sheet-item" data-route="reports">Report &amp; export</button>
+    <button class="sheet-item" data-route="methodology">Methodology &amp; help</button>
+    <button class="sheet-item sheet-cancel" id="moreCancel">Cancel</button>
+  </div>
+
+  <!-- Save scenario modal -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden></div>
+  <div class="modal" id="saveModal" role="dialog" aria-modal="true" aria-labelledby="saveModalTitle" hidden>
+    <h3 id="saveModalTitle">Save scenario</h3>
+    <p class="hint">Stored locally in this browser. Nothing leaves your device.</p>
+    <label class="field">
+      <span class="field-label">Scenario name <span class="req" aria-hidden="true">*</span></span>
+      <input type="text" id="scenarioNameInput" maxlength="60" placeholder="e.g. Global hybrid — base case" autocomplete="off" />
+      <span class="field-error" id="err-scenarioName" role="alert" hidden></span>
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="saveCancel">Cancel</button>
+      <button class="btn btn-primary" id="saveConfirm">Save scenario</button>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
